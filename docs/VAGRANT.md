@@ -18,6 +18,17 @@ $ vagrant global-status
 
 ### port collision
 
+> [!CAUTION]
+> config.vm.network :forwarded_port, guest: 22, host: 1234
+> 
+> To fix this, modify your current project's Vagrantfile to use another
+> port. Example, where '1234' would be replaced by a unique host port:
+> 
+> Vagrant cannot forward the specified ports on this VM, since they
+> would collide with some other application that is already listening
+> on these ports. The forwarded port to 2525 is already in use
+> on the host machine.
+
 - Source: https://stackoverflow.com/questions/24127852/vagrant-cannot-forward-the-specified-ports-on-this-vm
 
 - Port used in box Vagrantfile collide with the vagrantfile
@@ -61,17 +72,3 @@ $ vagrant global-status
     end
 
     ```
-
-
-
-> [!CAUTION]
-> config.vm.network :forwarded_port, guest: 22, host: 1234
-> 
-> To fix this, modify your current project's Vagrantfile to use another
-> port. Example, where '1234' would be replaced by a unique host port:
-> 
-> Vagrant cannot forward the specified ports on this VM, since they
-> would collide with some other application that is already listening
-> on these ports. The forwarded port to 2525 is already in use
-> on the host machine.
-
