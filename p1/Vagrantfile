@@ -1,0 +1,61 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "generic/alpine318"
+
+  # Enable passwordless SSH (vagrant user)
+  config.vm.provision "shell", inline: <<-SHELL
+    sudo sed -i 's/#PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config
+    sudo sed -i 's/#PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config
+    sudo rc-service sshd restart
+  SHELL
+
+  # Libvirt provider defaults
+  config.vm.provider :libvirt do |lv|
+    lv.memory = 1024
+    lv.cpus = 1
+    lv.driver = "kvm"
+    lv.random :model => "rnd"
+  end
+
+  # Private network (we set IP manually)
+#  config.vm.network "private_network", ip: "192.168.56.0"
+   config.vm.network "private_network", type: "static", ip: "192.168.56.0", auto_config: false
+
+  # === Server (Controller) ===
+  config.vm.define "mfunyuS" do |s|
+    s.vm.hostname = "mfunyuS"
+
+    # s.vm.provision "shell", inline: <<-SHELL
+    #   sudo ip addr add 192.168.56.110/24 dev eth1 || true
+    #   sudo ip link set eth1 up
+    # SHELL
+    config.vm.network "private_network", ip: "192.168.56.110"
+
+    s.vm.provider :libvirt do |lv|
+      lv.memory = 1024
+      lv.cpus = 1
+    end
+
+    # s.vm.provision "shell", path: "provision_controller.sh"
+  end
+
+  # === Worker (Agent) ===
+  config.vm.define "mfunyuSW" do |w|
+    w.vm.hostname = "mfunyuSW"
+    config.vm.network "private_network", ip: "192.168.56.11"
+
+#    w.vm.provision "shell", inline: <<-SHELL
+#      sudo ip addr add 192.168.56.111/24 dev eth1 || true
+#      sudo ip link set eth1 up
+#    SHELL
+
+    w.vm.provider :libvirt do |lv|
+      lv.memory = 512
+      lv.cpus = 1
+    end
+
+#    w.vm.provision "shell", path: "provision_agent.sh"
+  end
+end
