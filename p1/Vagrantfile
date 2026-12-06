@@ -9,7 +9,7 @@ SERVICES = {
 
 Vagrant.configure("2") do |config|
   config.vm.box = "alpine-virt-3.25.0"
-  # [TODO] need to put a correct path! 
+  # [TODO] need to put a correct path!
   config.vm.box_url = "file://"
 
   # Necessary for Alpine as it only has ash or /bin/sh
@@ -40,7 +40,7 @@ Vagrant.configure("2") do |config|
     s.vm.provision "shell", name: "install-k3s", path: "scripts/install-k3s.sh"
 
     s.vm.provision "shell", name: "install-controller-mode", inline: <<-SHELL
-      INSTALL_K3S_EXEC="server" ./install.sh
+      INSTALL_K3S_EXEC="server" K3S_TOKEN=mytoken ./install.sh
     SHELL
   end
 
