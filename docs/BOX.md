@@ -14,6 +14,7 @@ on first launch, the livecd login is passwordless root
 # Packing Setup (always as root)
 ## setup-alpine command
 - create vagrant user with password vagrant
+- hostname must have no periods (.) character (short vs full hostnames -- hostname -f issue with vagrant)
 - root password must also be vagrant (but no necessary, just a convention for public boxes)
 - add the community package when asked for the mirror repos (important to install sudo later)
 
