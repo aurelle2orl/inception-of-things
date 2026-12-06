@@ -5,7 +5,7 @@ HashiCorp Cloud Platform deprecates end of 2026 so we need to create our own box
 The vagrant command is enough for packing if we don't need to reproduce boxes often
 > vagrant package
 
-RAM ~512 MB, disk ~8 GB -- minimal setup better for default setup as its configurable in the Vagrantfile
+RAM ~512 MB, disk ~8 GB -- minimal setup for default setup as its configurable in the Vagrantfile
 
 alpine-virt-3.25.0-x86_64.iso
 
