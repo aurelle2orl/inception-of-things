@@ -1,5 +1,3 @@
-K3S_VERSION=v1.37.3
-K3S_DIRECTORY=/usr/local/bin/k3s
 K3S_FILE=install.sh
 
 apk add curl
