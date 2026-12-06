@@ -9,7 +9,8 @@ SERVICES = {
 
 Vagrant.configure("2") do |config|
   config.vm.box = "alpine-virt-3.25.0"
-  config.vm.box_url = "file://local/path/to/box"
+  # [TODO] need to put a correct path! 
+  config.vm.box_url = "file://"
 
   # Necessary for Alpine as it only has ash or /bin/sh
   config.ssh.shell = "/bin/sh"
@@ -23,37 +24,47 @@ Vagrant.configure("2") do |config|
 
   # === Server ===
   config.vm.define "mfunyuS" do |s|
-    s.vm.hostname = "mfunyuS"
     s.vm.network "private_network", ip: SERVICES['mfunyuS'][:ip]
 
-	config.vm.provider "virtualbox" do |vb|
-      vb.memory = 1024
-      vb.cpus = 1
-  	end
+    s.vm.provider "virtualbox" do |vb|
+        vb.memory = 1024
+        vb.cpus = 1
+    end
+
+    s.vm.provision "shell", name: "set-hostname", inline: <<-SHELL
+      echo "mfunyuS" > /etc/hostname
+      hostname -F /etc/hostname
+      grep -q mfunyuS /etc/hosts || echo "127.0.1.1 mfunyuS" >> /etc/hosts
+    SHELL
 
     s.vm.provision "shell", name: "install-k3s", path: "scripts/install-k3s.sh"
 
-	s.vm.provision "shell", name: "install-controller-mode", inline: <<-SHELL
-	  INSTALL_K3S_EXEC="server" ./install.sh
-	SHELL
+    s.vm.provision "shell", name: "install-controller-mode", inline: <<-SHELL
+      INSTALL_K3S_EXEC="server" ./install.sh
+    SHELL
   end
 
   # === Server Worker ===
   config.vm.define "mfunyuSW" do |sw|
-    sw.vm.hostname = "mfunyuSW"
     sw.vm.network "private_network", ip: SERVICES['mfunyuSW'][:ip]
 
-	config.vm.provider "virtualbox" do |vb|
-      vb.memory = 512
-      vb.cpus = 1
-  	end
+    sw.vm.provider "virtualbox" do |vb|
+        vb.memory = 512
+        vb.cpus = 1
+    end
 
-	sw.vm.provision "shell", name: "install-k3s", path: "scripts/install-k3s.sh"
+    sw.vm.provision "shell", name: "set-hostname", inline: <<-SHELL
+      echo "mfunyuSW" > /etc/hostname
+      hostname -F /etc/hostname
+      grep -q mfunyuSW /etc/hosts || echo "127.0.1.1 mfunyuSW" >> /etc/hosts
+    SHELL
 
-	sw.vm.provision "shell", name: "install-agent-mode",
-	  env: { "SERVER_IP" => SERVICES['mfunyuS'][:ip] },
-	  inline: <<-SHELL
-	  K3S_URL=https://$SERVER_IP K3S_TOKEN=mytoken ./install.sh
-	SHELL
+    sw.vm.provision "shell", name: "install-k3s", path: "scripts/install-k3s.sh"
+
+    sw.vm.provision "shell", name: "install-agent-mode",
+      env: { "SERVER_IP" => SERVICES['mfunyuS'][:ip] },
+      inline: <<-SHELL
+      K3S_URL=https://$SERVER_IP K3S_TOKEN=mytoken ./install.sh
+    SHELL
   end
 end

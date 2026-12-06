@@ -11,7 +11,7 @@ if [ ! -f "$K3S_FILE" ]; then
 fi
 
 # Add aliases
-echo 'alias k=kubectl' >> /home/vagrant/.bashrc
+echo 'alias k=kubectl' >> /home/vagrant/.ashrc
 # Source the updated bashrc
-echo "source /home/vagrant/.bashrc" >> /home/vagrant/.bash_profile
+echo "source /home/vagrant/.ashrc" >> /home/vagrant/.profile
 
