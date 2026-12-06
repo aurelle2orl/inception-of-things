@@ -1,6 +1,6 @@
 K3S_FILE=install.sh
 
-apk add curl
+apk add curl iptables nftables
 
 # intall k3s - kubectl included
 if [ ! -f "$K3S_FILE" ]; then
