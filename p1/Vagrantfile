@@ -38,7 +38,7 @@ Vagrant.configure("2") do |config|
       grep -q mfunyuS /etc/hosts || echo "127.0.1.1 mfunyuS" >> /etc/hosts
     SHELL
 
-    s.vm.provision "shell", name: "install-k3s", path: "scripts/install-k3s.sh"
+    s.vm.provision "shell", name: "setup", path: "scripts/setup.sh"
 
     s.vm.provision "shell", name: "install-controller-mode", inline: <<-SHELL
       INSTALL_K3S_EXEC="server \
@@ -64,7 +64,7 @@ Vagrant.configure("2") do |config|
       grep -q mfunyuSW /etc/hosts || echo "127.0.1.1 mfunyuSW" >> /etc/hosts
     SHELL
 
-    sw.vm.provision "shell", name: "install-k3s", path: "scripts/install-k3s.sh"
+    sw.vm.provision "shell", name: "setup", path: "scripts/setup.sh"
 
     sw.vm.provision "shell", name: "install-agent-mode",
       env: { "SERVER_IP" => SERVICES['mfunyuS'][:ip] },
