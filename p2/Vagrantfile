@@ -1,0 +1,42 @@
+VM_NAME = "mfunyuS"
+
+SERVICE_IP = "192.168.56.110";
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "alpine-virt-3.25.0"
+
+  # Necessary for Alpine as it only has ash or /bin/sh
+  config.ssh.shell = "/bin/sh"
+
+  # Shared folder mounted in both VMs
+  # config.vm.synced_folder "./shared", "/shared", create: true
+
+  # === Server ===
+  config.vm.define VM_NAME do |s|
+    s.vm.network "private_network", ip: SERVICE_IP
+    # s.vm.network "private_network", ip: SERVICES[VM_NAME][:ip]
+
+
+    s.vm.provider "virtualbox" do |vb|
+      vb.memory = 2048
+      vb.cpus = 2
+      vb.name = VM_NAME
+    end
+
+    s.vm.provision "shell", name: "set-hostname", inline: <<-SHELL
+      echo #{VM_NAME} > /etc/hostname
+      hostname -F /etc/hostname
+      grep -q #{VM_NAME} /etc/hosts || echo "127.0.1.1 #{VM_NAME}" >> /etc/hosts
+    SHELL
+
+    s.vm.provision "shell", name: "setup", path: "scripts/setup.sh"
+
+    s.vm.provision "shell", name: "install-controller-mode",
+      inline: <<-SHELL
+        INSTALL_K3S_EXEC="server \
+          --write-kubeconfig-mode 644 \
+          --flannel-iface eth1" \
+        ./install.sh
+      SHELL
+  end
+end
