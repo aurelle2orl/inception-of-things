@@ -18,6 +18,8 @@ $ vagrant global-status
 
 ### port collision
 
+https://github.com/hashicorp/vagrant/issues/13845
+
 > [!CAUTION]
 > config.vm.network :forwarded_port, guest: 22, host: 1234
 > 
