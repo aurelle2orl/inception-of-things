@@ -1,3 +1,6 @@
 *.vagrant*
 *node-token*
 /shared/
+serial.log
+*.box
+*/confs
