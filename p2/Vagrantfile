@@ -17,13 +17,13 @@ Vagrant.configure("2") do |config|
       vb.cpus = 2
       vb.name = VM_NAME
     end
-
+  
     s.vm.provision "shell", name: "setup", path: "scripts/setup.sh"
 
     # Copy manifests for k3s
-    s.vm.provision "file", source: "./confs", destination: "/var/lib/rancher/k3s/server/manifests"
+    s.vm.provision "file", source: "./confs/.", destination: "/var/lib/rancher/k3s/server/manifests"
 
-    s.vm.provision "shell", name: "install-controller-mode", run: "always",
+    s.vm.provision "shell", name: "start-k3s", run: "always",
       inline: <<-SHELL
         FLANNEL_IF=$(ip -o -4 addr show | grep '#{SERVICE_IP}' | awk '{print $2}')
         INSTALL_K3S_EXEC="server \
