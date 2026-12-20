@@ -1,0 +1,41 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+   name: network
+spec:
+  rules:
+  - http:
+      paths:
+        - backend:
+            service:
+              name: app-three
+              port: { number: 80 }
+          pathType: Prefix
+          path: "/"
+  - host: app1.com
+    http:
+      paths:
+        - backend:
+            service:
+              name: app-one
+              port: { number: 80 }
+          pathType: Prefix
+          path: "/"
+  - host: app2.com
+    http:
+      paths:
+        - backend:
+            service:
+              name: app-two
+              port: { number: 80 }
+          pathType: Prefix
+          path: "/"
+  - host: app3.com
+    http:
+      paths:
+        - backend:
+            service:
+              name: app-three
+              port: { number: 80 }
+          pathType: Prefix
+          path: "/"
