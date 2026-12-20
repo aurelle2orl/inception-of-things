@@ -1,12 +1,11 @@
 VM_NAME = "mfunyuS"
-
 SERVICE_IP = "192.168.56.110";
 
 Vagrant.configure("2") do |config|
+  # [TODO] fix box
   config.vm.box = "xn-debian/trixie64"
 
-  # Shared folder mounted in both VMs
-  config.vm.synced_folder "./confs", "/var/lib/rancher/k3s/server/manifests", create: true
+  config.vm.graceful_halt_timeout = 1
 
   # === Server ===
   config.vm.define VM_NAME do |s|
@@ -20,6 +19,9 @@ Vagrant.configure("2") do |config|
     end
 
     s.vm.provision "shell", name: "setup", path: "scripts/setup.sh"
+
+    # Copy manifests for k3s
+    s.vm.provision "file", source: "./confs", destination: "/var/lib/rancher/k3s/server/manifests"
 
     s.vm.provision "shell", name: "install-controller-mode", run: "always",
       inline: <<-SHELL
