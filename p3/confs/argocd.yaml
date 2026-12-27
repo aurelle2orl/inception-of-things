@@ -7,13 +7,12 @@ spec:
   project: default
 
   source:
+    repoURL: https://github.com/aurelle2orl/inception-of-things.git
+    targetRevision: p3-dev
+    path: p3/confs
+
     directory:
       include: 'deployment.yaml'
-
-  sources:
-    - repoURL: https://github.com/aurelle2orl/inception-of-things.git
-      targetRevision: p3-dev
-      path: p3/confs
 
   destination:
     # server: https://kubernetes.default.svc
