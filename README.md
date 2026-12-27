@@ -20,5 +20,9 @@ mfunyusw   Ready    <none>          114s    v1.37.3+k3s1   192.168.56.111   <non
 
 ### p3 - Partie 3 : K3d et Argo CD
 
+```
+k3d cluster create --config confs/k3d-config.yaml
+```
+
 ## Documentations
-- [Our working note](WORK.md)
+- [Our working notes](docs/)

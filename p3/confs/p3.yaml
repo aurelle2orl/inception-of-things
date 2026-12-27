@@ -7,15 +7,20 @@ servers: 1
 agents: 0
 image: docker.io/rancher/k3s:v1.36.4-k3s1
 files:
+  - description: 'Manifest for namespaces'
+    source: namespace.yaml
+    destination: /var/lib/rancher/k3s/server/manifests/namespace.yaml
+    # nodeFilters:
+    #     - "server:*"
+  - description: 'Manifest for argocd'
+    source: kustomization.yaml
+    destination: /var/lib/rancher/k3s/server/manifests/kustomization.yaml
+    # nodeFilters:
+    #     - "server:*"
   - description: 'Manifest for argocd'
     source: argocd.yaml
     destination: /var/lib/rancher/k3s/server/manifests/argocd.yaml
-    nodeFilters:
-        - "server:*"
-  - description: 'Manifest for dev'
-    source: dev.yaml
-    destination: /var/lib/rancher/k3s/server/manifests/dev.yaml
-    nodeFilters:
-        - "server:*"
+    # nodeFilters:
+    #     - "server:*"
 ports:
   - port: 8888:8888

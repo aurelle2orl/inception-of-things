@@ -1,6 +1,21 @@
-apiVersion: v1
-kind: Namespace
+apiVersion: argoproj.io/v1alpha1
+kind: Application
 metadata:
   name: argocd
-  labels:
-    name: argocd
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    directory:
+      include: 'deployment.yaml'
+
+  sources:
+    - repoURL: https://github.com/aurelle2orl/inception-of-things.git
+      targetRevision: p3-dev
+      path: p3/confs
+
+  destination:
+    # server: https://kubernetes.default.svc
+    name: k3d-p3
+    # namespace: dev
