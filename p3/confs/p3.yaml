@@ -10,8 +10,12 @@ files:
   - description: 'Manifest for argocd'
     source: argocd.yaml
     destination: /var/lib/rancher/k3s/server/manifests/argocd.yaml
+    nodeFilters:
+        - "server:*"
   - description: 'Manifest for dev'
     source: dev.yaml
     destination: /var/lib/rancher/k3s/server/manifests/dev.yaml
+    nodeFilters:
+        - "server:*"
 ports:
   - port: 8888:8888
